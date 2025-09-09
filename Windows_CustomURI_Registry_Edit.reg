@@ -1,0 +1,13 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CLASSES_ROOT\mycmd]
+"URL Protocol"=""
+
+[HKEY_CLASSES_ROOT\mycmd\shell]
+
+[HKEY_CLASSES_ROOT\mycmd\shell\open]
+
+[HKEY_CLASSES_ROOT\mycmd\shell\open\command]
+
+[HKEY_CLASSES_ROOT\mycmd\shell\open\command\launchexcel]
+@="\""C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Excel.lnk"""

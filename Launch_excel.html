@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch Excel</title>
+    <!-- Tailwind CSS CDN for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the Inter font and overall centering */
+        body {
+            font-family: "Inter", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Ensure full viewport height */
+            background-color: #f0f2f5; /* Light grey background */
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="flex flex-col items-center justify-center min-h-screen w-full">
+        <!-- Button container -->
+        <button
+            class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg
+                   transform transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-4
+                   focus:ring-green-300 focus:ring-opacity-75"
+             onclick="runExcel()" class="clickable">
+        Launch Excel
+        </button>
+        <p class="mt-8 text-gray-600 text-center max-w-sm">
+            (Note: This is a placeholder. In a real application, this button would trigger an action
+            to launch Excel or a related functionality.)
+        </p>
+    </div>
+
+    <script type="text/javascript">
+        /**
+		
+         * Function to attempt launching Excel via the custom 'mycmd:launchxl' protocol.
+         * This relies on a custom URL protocol handler being registered in the Windows Registry.
+         * The registry entry provided indicates that 'mycmd:launchxl' should trigger the Excel shortcut.
+         */
+        function runExcel() {
+            // Attempt to open the custom URL.
+            // If the protocol 'mycmd:' is registered and 'launchxl' is a recognized command
+            // within that protocol, the associated application (Excel in this case) will launch.
+            window.open("mycmd://runExcel");
+
+            // You might want to add some user feedback here, e.g.,
+            // a message indicating that the launch attempt has been made.
+            // For security reasons, browsers will often prompt the user before
+            // launching external applications via custom protocols.
+            console.log("Attempting to launch Excel via runExcel");
+        }
+    </script>
+</body>
+</html>
